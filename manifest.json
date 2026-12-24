@@ -1,0 +1,9 @@
+{
+  "name": "연우의 영단어 Talk Talk",
+  "short_name": "연우영단어",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF9EE",
+  "theme_color": "#FFF9EE",
+  "icons": []
+}
