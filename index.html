@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FFF9EE" />
+  <title>초등 1000 영단어 톡톡</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 1. 메인(홈) 화면 -->
+    <section id="home-screen" class="screen active">
+      <header class="home-header">
+        <div>
+          <p class="subtitle">매일 20단어 · 50일 완성</p>
+          <h1>초등 영단어 톡톡 ✨</h1>
+        </div>
+        <div class="streak-badge" id="streak-badge">🔥 0일 완료</div>
+      </header>
+
+      <div class="quick-actions">
+        <button id="btn-today" class="action-card primary">
+          <span class="action-emoji">🚀</span>
+          <div class="action-text">
+            <strong>오늘의 학습</strong>
+            <span id="today-label">Day 1 시작하기</span>
+          </div>
+        </button>
+
+        <button id="btn-review" class="action-card secondary">
+          <span class="action-emoji">⭐</span>
+          <div class="action-text">
+            <strong>복습하기</strong>
+            <span id="review-count">0단어 저장됨</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="section-title">
+        <h2>Day 1 ~ 50 학습 코스</h2>
+        <span class="hint-text">완료하면 도장이 찍혀요!</span>
+      </div>
+
+      <div id="day-grid" class="day-grid">
+        <!-- JS에서 Day 1~50 버튼 동적 생성 -->
+      </div>
+    </section>
+
+    <!-- 2. 단어 학습(카드 뷰) 화면 -->
+    <section id="study-screen" class="screen">
+      <header class="study-header">
+        <button id="btn-back" class="icon-btn" aria-label="뒤로 가기">←</button>
+        <div class="progress-info">
+          <span id="study-title">Day 1</span>
+          <span id="progress-text">1 / 20</span>
+        </div>
+        <button id="btn-bookmark" class="icon-btn star-btn" aria-label="별표 복습 저장">☆</button>
+      </header>
+
+      <div class="progress-bar-bg">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+
+      <!-- 좌우 스와이프 영역 -->
+      <main id="card-viewport" class="card-viewport">
+        <div id="word-card" class="word-card">
+          <div class="card-top-hint">카드를 터치해서 뜻을 확인해요 👆</div>
+
+          <div id="card-tap-area" class="card-tap-area">
+            <div id="word-emoji" class="word-emoji">🍎</div>
+            <div id="word-text" class="word-text">apple</div>
+            <div id="word-phonetic" class="word-phonetic">[ˈæpəl]</div>
+
+            <!-- 터치 시 나타나는 뜻 & 예문 영역 -->
+            <div id="meaning-box" class="meaning-box hidden">
+              <div id="word-meaning" class="word-meaning">사과</div>
+              <div class="example-box">
+                <p id="word-example" class="word-example">I eat a red apple.</p>
+                <p id="word-example-meaning" class="word-example-meaning">나는 빨간 사과를 먹어요.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swipe-guide">
+            <span id="nav-prev" class="nav-arrow">‹ 이전</span>
+            <span class="swipe-hint">옆으로 밀어보세요</span>
+            <span id="nav-next" class="nav-arrow">다음 ›</span>
+          </div>
+        </div>
+      </main>
+
+      <!-- 하단 음성 발음(TTS) 컨트롤 -->
+      <footer class="tts-footer">
+        <button id="btn-speed" class="speed-toggle" type="button">보통 1.0x</button>
+        <button id="btn-speak" class="speak-btn" type="button" aria-label="발음 듣기">
+          <span class="speaker-icon">🔊</span>
+          <span>듣기</span>
+        </button>
+        <div class="spacer"></div>
+      </footer>
+    </section>
+
+    <!-- 3. Day 완료 축하 모달 -->
+    <div id="complete-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-emoji">🎉</div>
+        <h2 id="modal-title">Day 1 완료!</h2>
+        <p id="modal-desc">20개 단어를 모두 공부했어요.<br />참 잘했어요! ⭐</p>
+        <div class="stamp-circle">참 잘했어요!</div>
+        <button id="btn-modal-home" class="modal-btn">홈으로 돌아가기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
